@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/Shapefile.jl",
+    "ref": "dogfood",
+    "sha": "1bd32fdd9b98fbf82a6316d4147a65dda3bfa87a"
+  },
+  "upstream": {
+    "repo": "JuliaGeo/Shapefile.jl",
+    "ref": "main",
+    "sha": "8dd7b4b1311b5941aef02cabbfb8e82ad084a234"
+  },
+  "problems": [
+    {
+      "id": "orderedcollections-2",
+      "title": "Resolve Shapefile alongside OrderedCollections 2",
+      "summary": "An unused dependency restricts OrderedCollections to the previous major version. Removing it lets the rest of the environment select version 2.",
+      "role": "fix",
+      "upstream_refs": [
+        {
+          "url": "https://github.com/JuliaGeo/Shapefile.jl/pull/152",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "1bd32fdd9b98fbf82a6316d4147a65dda3bfa87a"
+        ],
+        "commits": []
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "1bd32fdd9b98fbf82a6316d4147a65dda3bfa87a",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load Shapefile",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "Shapefile 0.13.4 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
